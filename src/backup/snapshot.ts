@@ -50,11 +50,13 @@ export interface Snapshot {
 
 /** FNV-1a. Finds damage and cut-off files; it is not protection against tampering. */
 function checksum(text: string): string {
+  /* eslint-disable no-bitwise */
   let hash = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {
     hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
   }
   return `${text.length}-${(hash >>> 0).toString(16)}`;
+  /* eslint-enable no-bitwise */
 }
 
 const columnsOf = async (db: Sql, table: Table) =>
