@@ -418,7 +418,7 @@ export function FeedingsScreen() {
         <Stats
           items={[
             { label: t('feeding.cost'), value: f.money(data.report.cost) },
-            { label: t('feeding.milk'), value: `${f.number(data.report.liters)} L` },
+            { label: t('feeding.milk'), value: f.liters(data.report.liters) },
             {
               label: t('feeding.perLiter'),
               value: data.report.costPerLiter == null ? '–' : f.money(data.report.costPerLiter),

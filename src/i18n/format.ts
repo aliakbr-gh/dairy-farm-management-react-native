@@ -15,9 +15,12 @@ export function createFormatter(t: Translate, language: Language, currency: stri
     return `${d} ${t(`months.${m}`)} ${y}`;
   };
   return {
+    /** For text that must read left to right, such as a phone number. */
+    ltr,
     number,
     money,
     date,
+    liters: (value: number, decimals = 2) => t('time.liters', { n: number(value, decimals) }),
     month: (month: string) => {
       const [y, m] = month.split('-').map(Number);
       return `${t(`months.${m}`)} ${y}`;
@@ -30,13 +33,17 @@ export function createFormatter(t: Translate, language: Language, currency: stri
       if (days === 1) {
         return t('time.tomorrow');
       }
+      if (days === -1) {
+        return t('time.yesterday');
+      }
       return days > 0 ? t('time.inDays', { n: days }) : t('time.daysAgo', { n: -days });
     },
     age: (birth: string, on: string) => {
       const total = ageInMonths(birth, on);
       const [y, m] = [Math.floor(total / 12), total % 12];
       if (total === 0) {
-        return t('time.days', { n: Math.max(0, daysBetween(birth, on)) });
+        const days = Math.max(0, daysBetween(birth, on));
+        return days === 1 ? t('time.oneDay') : t('time.days', { n: days });
       }
       if (!y) {
         return t('time.months', { n: m });

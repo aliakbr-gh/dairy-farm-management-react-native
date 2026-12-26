@@ -326,7 +326,7 @@ export function AnimalScreen() {
                 days: l.days,
                 peak: f.number(l.peak),
               })}`}
-              value={`${f.number(l.liters)} L`}
+              value={f.liters(l.liters)}
             />
           ))}
         </Section>

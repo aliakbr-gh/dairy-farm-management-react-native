@@ -16,7 +16,7 @@ export const ur: Translation = {
   months: { 1: 'جنوری', 2: 'فروری', 3: 'مارچ', 4: 'اپریل', 5: 'مئی', 6: 'جون', 7: 'جولائی', 8: 'اگست', 9: 'ستمبر', 10: 'اکتوبر', 11: 'نومبر', 12: 'دسمبر' },
   weekdays: { 0: 'اتوار', 1: 'پیر', 2: 'منگل', 3: 'بدھ', 4: 'جمعرات', 5: 'جمعہ', 6: 'ہفتہ' },
   time: {
-    days: '{{n}} دن', inDays: '{{n}} دن میں', tomorrow: 'کل', daysAgo: '{{n}} دن کی تاخیر',
+    days: '{{n}} دن', oneDay: 'ایک دن', yesterday: 'گزشتہ روز ہونا تھا', liters: '{{n}} لیٹر', inDays: '{{n}} دن میں', tomorrow: 'کل', daysAgo: '{{n}} دن کی تاخیر',
     years: '{{n}} سال', months: '{{n}} ماہ', yearsMonths: '{{y}} سال {{m}} ماہ',
   },
   tabs: { home: 'ہوم', herd: 'جانور', alerts: 'یاد دہانی', settings: 'ترتیبات' },
@@ -54,7 +54,7 @@ export const ur: Translation = {
     purchase_price: 'قیمت خرید', notes: 'نوٹ', capacity: 'گنجائش (جانور)', date: 'تاریخ', type: 'قسم',
     method: 'طریقہ', result: 'نتیجہ', technician: 'ٹیکنیشن', cost: 'خرچ', calf1: 'بچھڑے کا ٹیگ نمبر', calf1_sex: 'بچھڑے کی جنس',
     calf2: 'دوسرے بچھڑے کا ٹیگ (جڑواں)', calf2_sex: 'دوسرے بچھڑے کی جنس', title: 'عنوان', illness: 'بیماری یا دوا کا نام',
-    medicine: 'دوا', dose: 'خوراک کی مقدار', vet: 'ڈاکٹر', next_due_date: 'اگلی خوراک کی تاریخ', withdrawal_until: 'اس تاریخ تک دودھ نہ بیچیں',
+    medicine: 'دوا', dose: 'دوا کی مقدار', vet: 'ڈاکٹر', next_due_date: 'اگلی خوراک کی تاریخ', withdrawal_until: 'اس تاریخ تک دودھ نہ بیچیں',
     recovered_date: 'صحت یابی کی تاریخ', price: 'قیمت', liters: 'لیٹر', fat: 'چکنائی %', protein: 'پروٹین %', scc: 'ایس سی سی (ہزار/ملی لیٹر)',
     category: 'زمرہ', unit: 'اکائی', min_quantity: 'کم از کم مقدار', expiry_date: 'میعاد ختم ہونے کی تاریخ', quantity: 'مقدار',
     unit_price: 'فی اکائی قیمت', item: 'چیز', asset: 'سامان', serial: 'سیریل نمبر', warranty_until: 'وارنٹی کی آخری تاریخ',
@@ -91,7 +91,7 @@ export const ur: Translation = {
     health: { illness: 'بیماری', treatment: 'علاج', vaccination: 'ویکسین', deworming: 'کیڑوں کی دوا', vet_visit: 'ڈاکٹر کا معائنہ' },
     session: { morning: 'صبح', noon: 'دوپہر', evening: 'شام' },
     stockCategory: { feed: 'خوراک', medicine: 'دوا', supplement: 'سپلیمنٹ', cleaning: 'صفائی', other: 'دیگر' },
-    unit: { kg: 'کلو', g: 'گرام', liter: 'لیٹر', ml: 'ملی لیٹر', piece: 'عدد', bag: 'بوری', bottle: 'بوتل', dose: 'خوراک' },
+    unit: { kg: 'کلو', g: 'گرام', liter: 'لیٹر', ml: 'ملی لیٹر', piece: 'عدد', bag: 'بوری', bottle: 'بوتل', dose: 'ڈوز' },
     movement: { purchase: 'خریداری', sale: 'فروخت', consumption: 'استعمال', adjustment: 'درستی' },
     kind: { income: 'آمدنی', expense: 'خرچ' },
     ledger: {
@@ -114,7 +114,7 @@ export const ur: Translation = {
   herd: {
     empty: 'ابھی کوئی جانور نہیں۔ شامل کریں یا فہرست لائیں۔', noMatch: 'تلاش کے مطابق کوئی جانور نہیں ملا۔', count: '{{n}} جانور',
     age: 'عمر', filters: 'فلٹر', history: 'افزائش کی تاریخ', noHistory: 'افزائش کا کوئی اندراج نہیں۔', health: 'صحت',
-    noHealth: 'صحت کا کوئی ریکارڈ نہیں۔', lactations: 'بیانت کے حساب سے دودھ', lactationLine: '{{days}} دن · زیادہ سے زیادہ {{peak}} لیٹر/دن',
+    noHealth: 'صحت کا کوئی ریکارڈ نہیں۔', lactations: 'بیانت کے حساب سے دودھ', lactationLine: '{{days}} دن · بہترین دن: {{peak}} لیٹر',
     lactationNumber: 'بیانت {{n}}', moves: 'شیڈ کی تاریخ', expectedCalving: 'پیدائش کی متوقع تاریخ', lastCalving: 'پچھلی پیدائش',
     inMilk: 'دودھ میں', dry: 'خشک', holdMilk: '{{date}} تک دودھ نہ بیچیں', sell: 'فروخت', dead: 'مر گیا',
     reactivate: 'دوبارہ شامل کریں', reactivateConfirm: 'اس جانور کو دوبارہ شامل کریں؟ فروخت کی آمدنی، اگر ہے، ختم ہو جائے گی۔',
@@ -127,14 +127,14 @@ export const ur: Translation = {
   transfer: { moveTo: 'منتقل کریں', move: '{{n}} جانور منتقل کریں', moved: '{{n}} جانور منتقل ہو گئے', pick: 'منتقل کرنے کے لیے جانور منتخب کریں۔', needShed: 'پہلے شیڈ شامل کریں۔' },
   import: {
     help: 'CSV فائل منتخب کریں، جو کسی بھی اسپریڈشیٹ ایپ سے بن سکتی ہے۔ پہلی سطر میں یہ نام ہونے چاہئیں:',
-    rules: 'cow، buffalo یا goat لکھیں؛ female یا male لکھیں؛ تاریخ 2024-03-15 کی طرح لکھیں۔ tag، species اور sex لازمی ہیں۔',
+    rules: 'cow، buffalo یا goat لکھیں؛ female یا male لکھیں؛ تاریخ \u20662024-03-15\u2069 کی طرح لکھیں۔ tag، species اور sex لازمی ہیں۔',
     choose: 'CSV فائل منتخب کریں', result: '{{n}} جانور شامل ہوئے', problems: '{{n}} سطریں شامل نہیں ہوئیں', row: 'سطر {{n}}: {{problem}}',
     example: 'مثال',
   },
   milk: {
     empty: 'کوئی جانور دودھ میں نہیں۔ پیدائش درج کریں یا سب مادہ جانور دکھائیں۔', showAll: 'سب مادہ جانور دکھائیں', showInMilk: 'صرف دودھ والے جانور دکھائیں',
     quality: 'چکنائی، پروٹین، SCC', previous: 'گزشتہ روز {{liters}} لیٹر', hold: '{{date}} تک دودھ روکیں', daily: 'روزانہ لیٹر',
-    perCow: 'ہر جانور کا دودھ', perDay: '{{liters}} لیٹر/دن', average: 'روزانہ اوسط', qualityLine: 'چکنائی {{fat}} · پروٹین {{protein}} · SCC {{scc}}',
+    perCow: 'ہر جانور کا دودھ', perDay: '{{liters}} لیٹر/دن', average: 'روزانہ اوسط', fat: 'چکنائی {{n}}%', protein: 'پروٹین {{n}}%', scc: 'ایس سی سی {{n}}',
     noData: 'اس عرصے میں دودھ درج نہیں ہوا۔', noSales: 'اس مہینے دودھ کی فروخت نہیں ہوئی۔', produced: 'پیداوار', sold: 'فروخت',
   },
   feeding: {
@@ -172,7 +172,7 @@ export const ur: Translation = {
   },
   errors: {
     unknown: 'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔', required: '{{field}} لازمی ہے۔', invalidNumber: '{{field}} درست نمبر نہیں۔',
-    invalidDate: '{{field}} درست تاریخ نہیں (YYYY-MM-DD)۔', mustBePositive: '{{field}} صفر سے زیادہ ہونا چاہیے۔',
+    invalidDate: '{{field}} درست تاریخ نہیں (\u2066YYYY-MM-DD\u2069)۔', mustBePositive: '{{field}} صفر سے زیادہ ہونا چاہیے۔',
     mustNotBeNegative: '{{field}} منفی نہیں ہو سکتا۔', outOfRange: '{{field}} {{min}} اور {{max}} کے درمیان ہونا چاہیے۔',
     dateInFuture: 'تاریخ آئندہ کی نہیں ہو سکتی۔', dateBeforeRecord: '{{field}} اندراج کی تاریخ سے پہلے نہیں ہو سکتی۔',
     beforeBirth: 'یہ تاریخ جانور کی پیدائش سے پہلے کی ہے۔', tagTaken: 'ٹیگ {{tag}} پہلے سے استعمال میں ہے۔', nameTaken: '{{name}} پہلے سے موجود ہے۔',

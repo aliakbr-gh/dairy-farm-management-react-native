@@ -35,7 +35,7 @@ export function Screen({ title, root, actions, footer, fixed, children }: Screen
     <KeyboardAvoidingView
       behavior="padding"
       style={[styles.screen, { direction: rtl ? 'rtl' : 'ltr' }]}>
-      <View style={[styles.header, { paddingTop: insets.top }]}>
+      <View style={[styles.header, { paddingTop: insets.top, minHeight: insets.top + TOUCH + 1 }]}>
         {!root && (
           <IconButton
             icon={rtl ? ChevronRight : ChevronLeft}
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
     paddingHorizontal: space.xs,
   },
-  headerTitle: { flex: 1, minHeight: TOUCH, paddingVertical: 8 },
+  headerTitle: { flex: 1, paddingVertical: space.s },
   rootTitle: { paddingStart: space.m },
   content: { padding: space.l, gap: space.l },
   list: { padding: space.l },

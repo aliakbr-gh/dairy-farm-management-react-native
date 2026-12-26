@@ -91,7 +91,7 @@ export function MilkEntryScreen() {
         <>
           <View style={styles.total}>
             <Txt v="small" color={colors.muted}>{t('common.total')}</Txt>
-            <Txt v="heading">{f.number(total)} L</Txt>
+            <Txt v="heading">{f.liters(total)}</Txt>
           </View>
           <Button flex label={t('common.save')} onPress={save} busy={busy} disabled={!dirty} />
         </>
@@ -126,7 +126,9 @@ export function MilkEntryScreen() {
             </View>
           </View>
           {row.withdrawalUntil && (
-            <Badge tone="warn" label={t('milk.hold', { date: f.date(row.withdrawalUntil) })} />
+            <View style={styles.badge}>
+              <Badge tone="warn" label={t('milk.hold', { date: f.date(row.withdrawalUntil) })} />
+            </View>
           )}
           {quality && (
             <View style={styles.cow}>
@@ -168,8 +170,8 @@ export function MilkReportScreen() {
         <>
           <Stats
             items={[
-              { label: t('common.total'), value: `${f.number(data.total)} L`, tone: 'info' },
-              { label: t('milk.average'), value: `${f.number(data.total / milked.length, 1)} L` },
+              { label: t('common.total'), value: f.liters(data.total), tone: 'info' },
+              { label: t('milk.average'), value: f.liters(data.total / milked.length, 1) },
             ]}
           />
           <Section title={t('milk.daily')}>
@@ -189,15 +191,11 @@ export function MilkReportScreen() {
                 title={c.name ? `${c.tag} · ${c.name}` : c.tag}
                 subtitle={[
                   t('milk.perDay', { liters: f.number(c.perDay) }),
-                  c.fat != null || c.protein != null || c.scc != null
-                    ? t('milk.qualityLine', {
-                        fat: c.fat ?? '–',
-                        protein: c.protein ?? '–',
-                        scc: c.scc ?? '–',
-                      })
-                    : null,
+                  c.fat != null && t('milk.fat', { n: c.fat }),
+                  c.protein != null && t('milk.protein', { n: c.protein }),
+                  c.scc != null && t('milk.scc', { n: c.scc }),
                 ].filter(Boolean).join(' · ')}
-                value={`${f.number(c.liters)} L`}
+                value={f.liters(c.liters)}
                 onPress={() => nav.navigate('Animal', { id: c.animal_id })}
               />
             ))}
@@ -239,8 +237,8 @@ export function MilkSalesScreen() {
             <MonthBar month={month} onChange={setMonth} />
             <Stats
               items={[
-                { label: t('milk.produced'), value: `${f.number(data?.produced ?? 0)} L` },
-                { label: t('milk.sold'), value: `${f.number(sum('liters'))} L`, tone: 'info' },
+                { label: t('milk.produced'), value: f.liters(data?.produced ?? 0) },
+                { label: t('milk.sold'), value: f.liters(sum('liters')), tone: 'info' },
                 { label: t('fields.amount'), value: f.money(sum('amount')), tone: 'good' },
               ]}
             />
@@ -249,7 +247,7 @@ export function MilkSalesScreen() {
         render={s => (
           <Row
             title={s.contact_name ?? t('options.ledger.milk_sale')}
-            subtitle={`${f.date(s.date)} · ${f.number(s.liters)} L × ${f.money(s.rate)}`}
+            subtitle={`${f.date(s.date)} · ${f.liters(s.liters)} × ${f.money(s.rate)}`}
             value={f.money(s.amount)}
             onPress={() => nav.navigate('Form', { form: 'milkSale', id: s.id })}
           />
@@ -264,6 +262,7 @@ const styles = StyleSheet.create({
   total: { justifyContent: 'center', minWidth: 90 },
   toggles: { flexDirection: 'row', gap: space.s },
   cow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
+  badge: { flexDirection: 'row' },
   liters: { width: 110 },
   header: { gap: space.m, marginBottom: space.m },
 });

@@ -181,7 +181,7 @@ export function ContactsScreen() {
         render={c => (
           <Row
             title={c.name}
-            subtitle={c.phone}
+            subtitle={c.phone && f.ltr(c.phone)}
             badge={
               c.balance > 0 ? (
                 <Badge tone="warn" label={t('accounts.owes', { amount: f.money(c.balance) })} />

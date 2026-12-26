@@ -134,7 +134,7 @@ export function HomeScreen() {
       <Section title={t('home.welcome')}>
         <Stats
           items={[
-            { label: t('home.milkToday'), value: `${f.number(data?.milkToday ?? 0)} L`, tone: 'info' },
+            { label: t('home.milkToday'), value: f.liters(data?.milkToday ?? 0), tone: 'info' },
             { label: t('home.animals'), value: f.number(data?.animals ?? 0) },
             { label: t('home.inMilk'), value: f.number(data?.lactating ?? 0) },
             { label: t('home.pregnant'), value: f.number(data?.pregnant ?? 0) },

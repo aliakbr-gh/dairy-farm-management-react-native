@@ -38,7 +38,9 @@ export function Button({
       accessibilityLabel={label}
       accessibilityState={{ disabled: !!off, busy: !!busy }}
       disabled={off}
-      onPress={onPress}
+      onPress={() => {
+        onPress();
+      }}
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: background },
@@ -66,7 +68,9 @@ export function IconButton({ icon: Icon, label, onPress, color = colors.text }: 
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      onPress={onPress}
+      onPress={() => {
+        onPress();
+      }}
       style={({ pressed }) => [styles.icon, pressed && styles.pressed]}>
       <Icon size={22} color={color} />
     </Pressable>
