@@ -9,6 +9,10 @@ module.exports = {
     {
       displayName: 'ui',
       preset: '@react-native/jest-preset',
+      moduleNameMapper: {
+        '^lucide-react-native/icons/(.*)$': '<rootDir>/node_modules/lucide-react-native/dist/cjs/icons/$1.js',
+      },
+      setupFilesAfterEnv: ['<rootDir>/tests/setup-ui.ts'],
       testMatch: ['<rootDir>/tests/**/*.test.tsx'],
       transformIgnorePatterns: [
         'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@react-navigation|lucide-react-native|@op-engineering|@dr.pogodin)/)',
