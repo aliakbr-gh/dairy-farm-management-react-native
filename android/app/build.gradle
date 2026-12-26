@@ -92,15 +92,23 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // Set these in ~/.gradle/gradle.properties, never in this repository. See README.md.
+        if (project.hasProperty('DAIRY_FARM_STORE_FILE')) {
+            release {
+                storeFile file(DAIRY_FARM_STORE_FILE)
+                storePassword DAIRY_FARM_STORE_PASSWORD
+                keyAlias DAIRY_FARM_KEY_ALIAS
+                keyPassword DAIRY_FARM_KEY_PASSWORD
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            // Without your own key the build is signed for testing only and cannot go on Google Play.
+            signingConfig signingConfigs.findByName('release') ?: signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
