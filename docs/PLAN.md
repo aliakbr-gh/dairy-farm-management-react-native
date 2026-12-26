@@ -67,3 +67,14 @@ Layers: `src/db` (driver, migrations) → `src/features/*` (queries and rules, n
 10. Alerts and dashboard
 11. Backup and restore: file and Google Drive
 12. Browser preview check in both languages, Android build, setup guide
+
+## 6. Status
+
+All twelve steps are built. Rules, SQL, backup and app screens are covered by Jest, and every screen is
+opened in both languages by `npm run web:check`.
+
+Still to be tried on a real phone: SQLite on the device, the file dialogs, and Google Drive, which first
+needs the setup in [GOOGLE_DRIVE.md](GOOGLE_DRIVE.md). The iOS project exists but has not been built, since
+that needs a Mac.
+
+Ideas for later: phone notifications for alerts, animal photos, PDF invoices and payslips.
