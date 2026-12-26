@@ -112,6 +112,8 @@ export function useQuery<T>(
     const unsubscribe = db.subscribe(reload);
     return () => {
       unsubscribe();
+      // Bumps the shared ticket on purpose: any answer still on its way is now stale.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       latest.current++;
     };
   }, [db, reload]);
