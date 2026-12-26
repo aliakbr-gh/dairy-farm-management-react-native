@@ -9,9 +9,12 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web",
     "test:logic": "jest --selectProjects logic",
-    "test:ui": "jest --selectProjects ui"
+    "test:ui": "jest --selectProjects ui",
+    "web": "vite --config web/vite.config.mts",
+    "web:build": "vite build --config web/vite.config.mts",
+    "web:check": "node web/check.mjs"
   },
   "dependencies": {
     "@dr.pogodin/react-native-fs": "^2.42.0",
@@ -46,6 +49,7 @@
     "@types/jest": "^29.5.13",
     "@types/node": "^26.6.12",
     "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.3.0",
     "@types/react-test-renderer": "^19.1.0",
     "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^8.19.0",
