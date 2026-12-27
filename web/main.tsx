@@ -16,6 +16,14 @@ declare global {
 
 installFakeDrive();
 
+// The same file that the Android app carries.
+const font = new URL(
+  '../android/app/src/main/res/font/jameel_noori_nastaleeq.ttf',
+  import.meta.url,
+).href;
+const face = new FontFace('JameelNooriNastaleeq', `url(${font})`);
+document.fonts.add(face);
+
 // Keeps hold of the database the app opens, so the page can be filled with demo data.
 let current: Database;
 const subscribe = Database.prototype.subscribe;
@@ -32,4 +40,4 @@ Database.prototype.subscribe = function (listener) {
 };
 window.preview = Object.assign(preview, { demo: () => fillWithDemoData(current, today()) });
 
-createRoot(document.getElementById('root')!).render(<App />);
+face.load().then(() => createRoot(document.getElementById('root')!).render(<App />));

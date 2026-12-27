@@ -12,7 +12,7 @@ import { migrate } from './src/db/migrations';
 import { en } from './src/i18n/en';
 import { ur } from './src/i18n/ur';
 import { FeedbackProvider } from './src/ui/Feedback';
-import { colors } from './src/ui/theme';
+import { colors, urduFont } from './src/ui/theme';
 import { AppError } from './src/utils/errors';
 
 async function openDatabase(): Promise<Database> {
@@ -67,7 +67,7 @@ function StartError({ error, retry }: { error: unknown; retry: () => void }) {
   return (
     <View style={styles.error}>
       {[en, ur].map(texts => (
-        <Text key={texts.appName} style={styles.message}>
+        <Text key={texts.appName} style={[styles.message, texts === ur && styles.urdu]}>
           {tooNew ? texts.errors.databaseTooNew : texts.common.startFailed}
         </Text>
       ))}
@@ -89,6 +89,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   message: { fontSize: 18, textAlign: 'center', color: colors.text },
+  urdu: { ...urduFont(18), lineHeight: 38 },
   retry: { minHeight: 48, justifyContent: 'center', borderRadius: 12, backgroundColor: colors.primary },
   retryText: { textAlign: 'center', color: colors.onPrimary, fontSize: 16 },
 });

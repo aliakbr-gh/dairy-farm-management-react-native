@@ -7,7 +7,7 @@ import { Calendar, Check, ChevronLeft, ChevronRight, X } from './icons';
 import { Empty } from './Layout';
 import { Sheet } from './Sheet';
 import { Txt } from './Text';
-import { colors, radius, space, TOUCH } from './theme';
+import { colors, radius, space, TOUCH, urduFont } from './theme';
 
 function Labelled({
   label,
@@ -71,7 +71,7 @@ export function Input({
       placeholder={placeholder}
       placeholderTextColor={colors.muted}
       selectTextOnFocus={numeric}
-      style={[styles.input, { textAlign: rtl ? 'right' : 'left' }, multiline && styles.multiline]}
+      style={[styles.input, { textAlign: rtl ? 'right' : 'left' }, rtl && styles.urdu, multiline && styles.multiline]}
     />
   );
 }
@@ -352,6 +352,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.text,
   },
+  urdu: { ...urduFont(16), paddingVertical: space.xs },
   multiline: { minHeight: 88, textAlignVertical: 'top' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
   chip: {

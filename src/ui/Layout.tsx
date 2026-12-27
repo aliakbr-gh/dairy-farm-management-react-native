@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.xs,
   },
   headerTitle: { flex: 1, paddingVertical: space.s },
-  rootTitle: { paddingStart: space.m },
+  rootTitle: { paddingHorizontal: space.m },
   content: { padding: space.l, gap: space.l },
   list: { padding: space.l },
   gap: { height: space.s },

@@ -91,7 +91,7 @@ export function BarChart({ bars, series }: Props) {
 }
 
 const styles = StyleSheet.create({
-  plot: { flexDirection: 'row', alignItems: 'flex-end', height: HEIGHT + 26, gap: 4 },
+  plot: { flexDirection: 'row', alignItems: 'flex-end', height: HEIGHT + 30, gap: 4 },
   dense: { gap: 2, height: HEIGHT },
   slot: { flex: 1 },
   group: { flexDirection: 'row', alignItems: 'flex-end' },

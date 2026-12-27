@@ -12,7 +12,7 @@ import * as Milk from '../screens/MilkScreens';
 import * as Staff from '../screens/StaffScreens';
 import * as Stock from '../screens/StockScreens';
 import { Beef, Bell, House, Settings, type LucideIcon } from '../ui/icons';
-import { colors } from '../ui/theme';
+import { colors, urduFont } from '../ui/theme';
 import { today } from '../utils/dates';
 import { useApp, useQuery } from './AppContext';
 import type { Routes } from './routes';
@@ -32,7 +32,7 @@ const icon =
 const ICONS = { home: icon(House), herd: icon(Beef), alerts: icon(Bell), settings: icon(Settings) };
 
 function Tabs() {
-  const { t } = useApp();
+  const { t, rtl } = useApp();
   const now = today();
   const { data: count } = useQuery(async db => (await listAlerts(db, now)).length, [now]);
   return (
@@ -41,7 +41,7 @@ function Tabs() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontSize: 12 },
+        tabBarLabelStyle: rtl ? { ...urduFont(12), lineHeight: 22 } : { fontSize: 12 },
       }}>
       <Tab.Screen name="Home" component={Home.HomeScreen}
         options={{ title: t('tabs.home'), tabBarIcon: ICONS.home }} />

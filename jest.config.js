@@ -9,6 +9,7 @@ module.exports = {
     {
       displayName: 'ui',
       preset: '@react-native/jest-preset',
+      haste: { defaultPlatform: 'android', platforms: ['android', 'ios', 'native'] },
       moduleNameMapper: {
         '^lucide-react-native/icons/(.*)$': '<rootDir>/node_modules/lucide-react-native/dist/cjs/icons/$1.js',
       },

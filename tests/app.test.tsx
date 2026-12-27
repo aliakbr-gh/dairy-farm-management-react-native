@@ -3,6 +3,7 @@ import React from 'react';
 import App from '../App';
 import { pickTextFile, saveTextFile, writeSafetyCopy } from '../src/backup/files';
 import { openDriver } from '../src/db/driver';
+import { spaceNumbers } from '../src/ui/Text';
 
 const tap = async (name: string | RegExp, role = 'button', index = 0) =>
   fireEvent.press((await screen.findAllByRole(role as 'button', { name }))[index]);
@@ -29,19 +30,28 @@ it('refuses an animal without a tag, then saves it and counts it', async () => {
   await waitFor(() => expect(screen.queryByText('Start by adding your first animal.')).toBeNull());
 });
 
+it('widens the gap between numbers and Urdu words only', () => {
+  expect(spaceNumbers('101 لیٹر')).toBe('101\u2005لیٹر');
+  expect(spaceNumbers('\u20662,153\u2069 لیٹر')).toBe('\u20662,153\u2069\u2005لیٹر');
+  expect(spaceNumbers('باقی: 5')).toBe('باقی:\u20055');
+  expect(spaceNumbers('Rs 5 · C-1 Rani')).toBe('Rs 5 · C-1 Rani');
+});
+
 it('switches to Urdu and back at once', async () => {
   await start();
-  await tap(/^Settings/);
+  await tap(/^Settings/, 'tab');
   await tap('اردو', 'radio');
-  await screen.findByText('زبان');
+  expect(await screen.findByText('زبان')).toHaveStyle({ fontFamily: 'JameelNooriNastaleeq' });
   await tap('English', 'radio');
-  await screen.findByText('Language');
+  expect(await screen.findByText('Language')).not.toHaveStyle({
+    fontFamily: 'JameelNooriNastaleeq',
+  });
 });
 
 it('saves a backup, and refuses a damaged one without touching the data', async () => {
   await start();
   await addAnimal('C-1');
-  await tap(/^Settings/);
+  await tap(/^Settings/, 'tab');
   await tap(/Backup and restore/);
   await tap('Save backup file');
   await screen.findByText(/Last backup:/);
